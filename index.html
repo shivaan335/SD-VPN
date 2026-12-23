@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SD VPN</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1422;--panel:#152238;--muted:#a9b7ca;--green:#50ddb0}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:radial-gradient(circle at 50% 0,#1b3550,var(--bg) 55%);color:#f5f8fc;min-height:100vh}
+main{max-width:760px;margin:48px auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:25px;font-weight:750}.brand span{color:var(--green)}.tag{font-size:12px;color:var(--green);border:1px solid #286b60;border-radius:30px;padding:7px 10px}
+.card{background:#152238;border:1px solid #293c55;border-radius:22px;padding:26px;margin-top:24px;box-shadow:0 20px 60px #0004}
+.center{text-align:center;padding:28px 10px}.shield{font-size:48px;color:var(--green)}h1{font-size:30px;margin:10px 0}.muted{color:var(--muted)}
+button,select{font:inherit;border-radius:12px;padding:12px 16px;border:1px solid #38516e;background:#20344e;color:white}
+button{cursor:pointer;background:var(--green);color:#092019;font-weight:700;margin-top:18px}
+select{width:100%;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{background:#1d3049;border-radius:14px;padding:16px}.tile small{display:block;color:var(--muted);margin-top:5px}
+.notice{font-size:13px;line-height:1.5;color:#c5d1df;background:#101c2d;border-radius:12px;padding:14px;margin-top:18px}
+@media(max-width:520px){main{margin:16px auto}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">◈ SD <span>VPN</span></div><div class="tag">DEMO DASHBOARD</div></header>
+<section class="card">
+<div class="center"><div class="shield">⬡</div><h1 id="status">Not connected</h1><div class="muted" id="detail">This demo does not create a VPN tunnel.</div>
+<button id="connect">Demo connection status</button></div>
+<label for="server">Example location</label>
+<select id="server"><option>Singapore</option><option>Frankfurt</option><option>New York</option><option>Mumbai</option></select>
+<div class="grid"><div class="tile">Connection <b id="connection">Off</b><small>Interface preview only</small></div><div class="tile">Protocol <b>WireGuard</b><small>Not configured</small></div></div>
+<div class="notice"><b>Prototype only:</b> Selecting a location or pressing the button does not connect to a VPN, change your IP, encrypt traffic, or unlock blocked websites. Use networks and services you are authorized to access.</div>
+</section></main>
+<script>
+const button=document.querySelector('#connect');
+button.addEventListener('click',()=>{
+ document.querySelector('#status').textContent='Demo only';
+ document.querySelector('#detail').textContent='No VPN tunnel is running. Your internet connection is unchanged.';
+ document.querySelector('#connection').textContent='Demo';
+ button.textContent='Demo checked';
+});
+</script></body></html>
